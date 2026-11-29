@@ -1,22 +1,18 @@
-resource "helm_release" "metrics_server" {
-  name       = "metrics-server"
-  repository = "https://charts.bitnami.com/bitnami"
-  chart      = "metrics-server"
-  namespace  = "kube-system"
-
-  wait = false
-
-  version = "7.4.9"
-
-  set = [
-    {
-      name  = "apiService.create"
-      value = "true"
-    }
-  ]
-
-  depends_on = [
-    aws_eks_cluster.main,
-    aws_eks_node_group.main
-  ]
-}
+# resource "helm_release" "metrics_server" {
+#   name             = "metrics-server"
+#   repository       = "https://kubernetes-sigs.github.io/metrics-server/"
+#   chart            = "metrics-server"
+#   namespace        = "kube-system"
+#   create_namespace = true
+#
+#   wait = false
+#
+#   set = [
+#     { name = "apiService.create", value = "true" },
+#   ]
+#
+#   depends_on = [
+#     module.eks,
+#     aws_eks_fargate_profile.wildcard
+#   ]
+# }

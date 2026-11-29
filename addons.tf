@@ -1,5 +1,5 @@
 resource "aws_eks_addon" "cni" {
-  cluster_name = aws_eks_cluster.main.name
+  cluster_name = module.eks.cluster_name
   addon_name   = "vpc-cni"
 
   addon_version               = var.addon_cni_version
@@ -7,12 +7,12 @@ resource "aws_eks_addon" "cni" {
   resolve_conflicts_on_update = "OVERWRITE"
 
   depends_on = [
-    aws_eks_access_entry.nodes
+    module.eks
   ]
 }
 
 resource "aws_eks_addon" "coredns" {
-  cluster_name = aws_eks_cluster.main.name
+  cluster_name = module.eks.cluster_name
   addon_name   = "coredns"
 
   addon_version               = var.addon_coredns_version
@@ -20,12 +20,12 @@ resource "aws_eks_addon" "coredns" {
   resolve_conflicts_on_update = "OVERWRITE"
 
   depends_on = [
-    aws_eks_access_entry.nodes
+    module.eks
   ]
 }
 
 resource "aws_eks_addon" "kubeproxy" {
-  cluster_name = aws_eks_cluster.main.name
+  cluster_name = module.eks.cluster_name
   addon_name   = "kube-proxy"
 
   addon_version               = var.addon_kubeproxy_version
@@ -33,6 +33,6 @@ resource "aws_eks_addon" "kubeproxy" {
   resolve_conflicts_on_update = "OVERWRITE"
 
   depends_on = [
-    aws_eks_access_entry.nodes
+    module.eks
   ]
 }

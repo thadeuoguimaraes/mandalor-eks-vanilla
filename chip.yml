@@ -16,7 +16,7 @@ spec:
     matchLabels:
       app: chip
   template:
-    metadata:       
+    metadata:
       labels:
         app: chip
         name: chip
@@ -30,8 +30,11 @@ spec:
           name: http
         resources:
           requests:
-            cpu: 100m
-            memory: 128Mi
+            cpu: 1024m
+            memory: 2048Mi
+          limits:
+            cpu: 1024m
+            memory: 2048Mi
         startupProbe:
           failureThreshold: 10
           httpGet:
@@ -49,27 +52,27 @@ spec:
           periodSeconds: 10
         env:
         - name: CHAOS_MONKEY_ENABLED
-          value: "false"  
+          value: "false"
         - name: CHAOS_MONKEY_MODE
-          value: "critical" 
+          value: "critical"
         - name: CHAOS_MONKEY_LATENCY
-          value: "true"            
+          value: "true"
         - name: CHAOS_MONKEY_EXCEPTION
-          value: "true"   
+          value: "true"
         - name: CHAOS_MONKEY_APP_KILLER
-          value: "true"   
+          value: "true"
         - name: CHAOS_MONKEY_MEMORY
-          value: "true"                                        
+          value: "true"
       terminationGracePeriodSeconds: 60
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: chip
-  namespace: chip 
+  namespace: chip
   labels:
     app.kubernetes.io/name: chip
-    app.kubernetes.io/instance: chip 
+    app.kubernetes.io/instance: chip
 spec:
   ports:
   - name: web
@@ -97,4 +100,4 @@ spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: chip  
+    name: chip
