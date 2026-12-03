@@ -114,3 +114,28 @@ variable "addon_ebs_csi_version" {
   description = "Versão do addon AWS EBS CSI Driver"
   default     = "v1.62.0-eksbuild.1"
 }
+
+# ─────────────────────────────────────────────
+# Karpenter
+# ─────────────────────────────────────────────
+
+variable "karpenter_version" {
+  type        = string
+  description = "Versão do chart do Karpenter (k8s 1.35 exige >= 1.9)"
+  default     = "1.15.3"
+}
+
+variable "karpenter_capacity" {
+  type = list(object({
+    name               = string
+    workload           = string
+    ami_family         = string
+    ami_ssm            = string
+    instance_family    = list(string)
+    instance_sizes     = list(string)
+    capacity_type      = list(string)
+    availability_zones = list(string)
+  }))
+  description = "NodePools/EC2NodeClasses do Karpenter"
+  default     = []
+}

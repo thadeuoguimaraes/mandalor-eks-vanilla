@@ -12,60 +12,39 @@ output "cluster_endpoint" {
 
 output "cluster_version" {
   description = "Versão do Kubernetes"
-  value       = module.eks.cluster_version
+  value       = data.aws_eks_cluster.main.version
 }
 
 output "cluster_arn" {
   description = "ARN do cluster EKS"
-  value       = module.eks.cluster_arn
+  value       = data.aws_eks_cluster.main.arn
 }
 
 output "cluster_security_group_id" {
   description = "ID do security group do cluster"
-  value       = module.eks.cluster_security_group_id
+  value       = local.cluster_security_group_id
 }
 
 # ── OIDC ───────────────────────────────────────────────────────────────────────
 
 output "oidc_provider_arn" {
   description = "ARN do OIDC provider (para criar IRSA roles)"
-  value       = module.eks.oidc_provider_arn
-}
-
-output "oidc_provider_url" {
-  description = "URL do OIDC provider"
-  value       = module.eks.oidc_provider_url
+  value       = aws_iam_openid_connect_provider.eks.arn
 }
 
 # ── IAM ────────────────────────────────────────────────────────────────────────
 
 output "node_role_arn" {
-  description = "ARN da IAM role dos worker nodes"
-  value       = module.eks.node_role_arn
+  description = "ARN da IAM role dos worker nodes (node group e Karpenter)"
+  value       = module.eks.node_group_role_arn
 }
 
-output "cluster_autoscaler_role_arn" {
-  description = "ARN da IAM role do Cluster Autoscaler"
-  value       = module.eks.cluster_autoscaler_role_arn
+output "karpenter_role_arn" {
+  description = "ARN da IAM role do controller do Karpenter"
+  value       = aws_iam_role.karpenter.arn
 }
 
-# ── KMS ────────────────────────────────────────────────────────────────────────
-
-output "kms_key_arn" {
-  description = "ARN da KMS key para encriptação de secrets"
-  value       = module.eks.kms_key_arn
-}
-
-# ── Rede — SSM ─────────────────────────────────────────────────────────────────
-
-output "vpc_id" {
-  description = "ID da VPC"
-  value       = data.aws_ssm_parameter.vpc.value
-  sensitive   = true
-}
-
-output "private_subnets" {
-  description = "IDs das subnets privadas"
-  value       = data.aws_ssm_parameter.private_subnets[*].value
-  sensitive   = true
+output "karpenter_queue_name" {
+  description = "Fila SQS de interrupções do Karpenter"
+  value       = aws_sqs_queue.karpenter.name
 }

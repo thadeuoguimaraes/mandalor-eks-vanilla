@@ -12,7 +12,6 @@
 #   ]
 #
 #   depends_on = [
-#     module.eks,
-#     aws_eks_fargate_profile.wildcard
+#     module.eks
 #   ]
 # }
